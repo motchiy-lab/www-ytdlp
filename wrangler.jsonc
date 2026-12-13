@@ -1,7 +1,0 @@
-{
-  // ...
-  "vars": {
-    "PUBLIC_YTDLP_API_BASE_URL": "https://api.motchiy.com"
-  },
-  // ...
-}
