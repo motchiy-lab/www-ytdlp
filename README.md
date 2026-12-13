@@ -5,7 +5,10 @@ npm install
 npm run dev
 npm run build
 npm run preview
+npm run deploy
 ```
+
+CloudflareのBuild commandは `npm run build`、Deploy commandは `npm run deploy` に設定してください。Cloudflare CLIでビルド成果物をデプロイします。
 
 既存サイトのフロントエンドはAstroで静的生成し、`/ip` ページと `/ip.json` エンドポイントはCloudflare上でリクエストごとにレンダリングします。
 ダウンロードAPIのホストは `PUBLIC_YTDLP_API_BASE_URL` で設定できます（例: `.env` に `PUBLIC_YTDLP_API_BASE_URL=http://localhost:8080`）。
