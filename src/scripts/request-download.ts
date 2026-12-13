@@ -1,10 +1,7 @@
-const requestUrl = "https://api.motchiy.com/ytdlp/request";
-const taskUrl = "https://api.motchiy.com/ytdlp/tasks";
-
-/*
-const requestUrl = "http://localhost:8080/ytdlp/request";
-const taskUrl = "http://localhost:8080/ytdlp/tasks";
-*/
+const apiBaseUrl =
+    import.meta.env.PUBLIC_YTDLP_API_BASE_URL || "https://api.motchiy.com";
+const requestUrl = new URL("/ytdlp/request", apiBaseUrl).toString();
+const taskUrl = new URL("/ytdlp/tasks", apiBaseUrl).toString();
 
 const taskPollIntervalMs = 1000;
 
