@@ -17,6 +17,7 @@
     "astro": "^7.5.1"
   },
   "allowScripts": {
-    "esbuild": true
+    "esbuild": true,
+    "workerd@1.20261208.1": true
   }
 }
