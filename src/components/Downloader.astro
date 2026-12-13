@@ -12,13 +12,7 @@ interface Props {
     pageTitle: string;
     description: string;
     canonicalPath: string;
-    platform:
-        | "youtube"
-        | "bilibili"
-        | "niconico"
-        | "soundcloud"
-        | "tiktok"
-        | "twitch";
+    platform: string;
     heading: string;
     placeholder: string;
     groups: FormatGroup[];
@@ -102,12 +96,18 @@ const hasNotice = false;
             </div>
         </form>
         <p class="request-status" role="status" aria-live="polite"></p>
-        <dialog class="loading-modal" id="loadingModal" aria-labelledby="loadingModalTitle">
+        <dialog
+            class="loading-modal"
+            id="loadingModal"
+            aria-labelledby="loadingModalTitle"
+        >
             <div class="modal-content">
                 <button class="modal-close" type="button" aria-label="閉じる">
                     &times;
                 </button>
-                <h2 id="loadingModalTitle">処理中なのでちょっとまってくださいね</h2>
+                <h2 id="loadingModalTitle">
+                    処理中なのでちょっとまってくださいね
+                </h2>
                 <img
                     src="/imgs/loading.jpg"
                     alt="ローディング中のカールツァイス"
