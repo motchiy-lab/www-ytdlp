@@ -1,11 +1,7 @@
 {
+  // ...
   "vars": {
     "PUBLIC_YTDLP_API_BASE_URL": "https://api.motchiy.com"
   },
-  "kv_namespaces": [
-    {
-      "binding": "SESSION",
-      "id": "636f9b3ca343440ea597f2d4063fc200"
-    }
-  ]
+  // ...
 }
