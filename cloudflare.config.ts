@@ -2,8 +2,6 @@ import { bindings, defineConfig } from 'cf/config';
 import * as entrypoint from '@astrojs/cloudflare/entrypoints/server' with { type: 'cf-worker' };
 
 export default defineConfig({
-	adapter: cloudflare(),
-	session: false, // ← ここに追加
 	worker: {
 		name: "www-ytdlp",
 		compatibilityDate: "2026-09-26",
