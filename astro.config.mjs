@@ -5,4 +5,5 @@ export default defineConfig({
   site: 'https://ytdlp.motchiy.com',
   output: 'static',
   adapter: cloudflare(),
+  session: false
 });
