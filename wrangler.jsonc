@@ -1,4 +1,5 @@
 {
+  // 既存の設定（name や main など）はそのまま残す
   "compatibility_date": "2026-12-08",
   "vars": {
     "PUBLIC_YTDLP_API_BASE_URL": "https://api.motchiy.com"
