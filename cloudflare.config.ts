@@ -4,7 +4,7 @@ import * as entrypoint from '@astrojs/cloudflare/entrypoints/server' with { type
 export default defineConfig({
 	worker: {
 		name: "www-ytdlp",
-		compatibilityDate: "2026-12-08",
+		compatibilityDate: "2026-09-26",
 		compatibilityFlags: ['global_fetch_strictly_public'],
 		entrypoint,
 		env: {
