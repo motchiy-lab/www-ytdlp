@@ -2,6 +2,7 @@ import { bindings, defineConfig } from 'cf/config';
 import * as entrypoint from '@astrojs/cloudflare/entrypoints/server' with { type: 'cf-worker' };
 
 export default defineConfig({
+	session: false,
 	worker: {
 		name: "www-ytdlp",
 		compatibilityDate: "2026-09-26",
