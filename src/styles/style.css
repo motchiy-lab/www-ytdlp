@@ -265,13 +265,15 @@ footer {
     height: auto;
     object-fit: contain;
     display: block;
+    margin: 0 auto;
 }
 @media (max-width: 900px) {
     .banner-row {
         grid-template-columns: 1fr;
     }
     .banner-row img {
-        height: 90px;
+        max-width: 560px;
+        min-width: 420px;
     } /*15:52 2025/12/13*/
 }
 
