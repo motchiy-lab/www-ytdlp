@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import YtdlpDescription from "../components/YtdlpDescription.astro";
 import AvailableServices from "./AvailableServices.astro";
 
 interface FormatGroup {
@@ -130,6 +131,9 @@ const hasNotice = false;
                 <p class="loading-status" role="status" aria-live="polite"></p>
             </div>
         </dialog>
+        <br />
+
+        <YtdlpDescription />
         <br />
         <AvailableServices />
     </div>
