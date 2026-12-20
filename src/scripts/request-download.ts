@@ -1,7 +1,5 @@
 const apiBaseUrl =
     import.meta.env.PUBLIC_YTDLP_API_BASE_URL || "https://api.motchiy.com";
-const requestUrl = new URL("/ytdlp/request", apiBaseUrl).toString();
-const taskUrl = new URL("/ytdlp/tasks", apiBaseUrl).toString();
 
 const taskPollIntervalMs = 1000;
 
@@ -61,7 +59,11 @@ async function readErrorMessage(response: Response): Promise<string> {
     return responseText;
 }
 
-async function pollTask(taskId: string, status: HTMLElement): Promise<void> {
+async function pollTask(
+    taskId: string,
+    taskUrl: string,
+    status: HTMLElement,
+): Promise<void> {
     const statusUrl = `${taskUrl}/${encodeURIComponent(taskId)}`;
 
     while (true) {
@@ -130,24 +132,31 @@ for (const form of forms) {
         event.preventDefault();
 
         const submitter = event.submitter;
-        if (!(submitter instanceof HTMLButtonElement) || !submitter.value) {
+        if (!(submitter instanceof HTMLButtonElement)) {
             return;
         }
 
-        const videoUrl = new FormData(form).get("videoUrl");
         const platform = form.dataset.platform;
+        const apiPath = form.dataset.apiPath;
+        const urlField = form.dataset.urlField;
+        const requestValue = new FormData(form).get(urlField ?? "");
         const status = form.parentElement?.querySelector<HTMLElement>(
             ".request-status",
         );
 
-        if (typeof videoUrl !== "string" || !platform || !status) {
+        if (
+            typeof requestValue !== "string" ||
+            !apiPath ||
+            !urlField ||
+            !status
+        ) {
             throw new Error("Download request form is missing required data.");
         }
 
-        const buttons = form.querySelectorAll<HTMLButtonElement>(
-            'button[name="fileFormat"]',
+        const submitButtons = form.querySelectorAll<HTMLButtonElement>(
+            'button[type="submit"]',
         );
-        buttons.forEach((button) => {
+        submitButtons.forEach((button) => {
             button.disabled = true;
         });
         updateStatus(status, "リクエストを送信しています...");
@@ -155,16 +164,24 @@ for (const form of forms) {
         loadingModal?.showModal();
 
         try {
+            const requestUrl = new URL(`/${apiPath}/request`, apiBaseUrl);
+            const taskUrl = new URL(`/${apiPath}/tasks`, apiBaseUrl);
+            const requestBody: Record<string, string> = {
+                [urlField]: requestValue,
+            };
+            if (submitter.value) {
+                requestBody.fileFormat = submitter.value;
+            }
+            if (platform) {
+                requestBody.platform = platform;
+            }
+
             const response = await fetch(requestUrl, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({
-                    videoUrl,
-                    fileFormat: submitter.value,
-                    platform,
-                }),
+                body: JSON.stringify(requestBody),
             });
             if (!response.ok) {
                 updateStatus(status, await readErrorMessage(response));
@@ -188,7 +205,7 @@ for (const form of forms) {
                 status,
                 `リクエストを受け付けました。タスクID: ${result.task_id}`,
             );
-            await pollTask(result.task_id, status);
+            await pollTask(result.task_id, taskUrl.toString(), status);
         } catch (error) {
             console.error("Download request failed:", error);
             updateStatus(
@@ -200,7 +217,7 @@ for (const form of forms) {
             status.classList.add("request-error");
             loadingModal?.close();
         } finally {
-            buttons.forEach((button) => {
+            submitButtons.forEach((button) => {
                 button.disabled = false;
             });
         }

@@ -12,10 +12,13 @@ interface Props {
     pageTitle: string;
     description: string;
     canonicalPath: string;
-    platform: string;
+    platform?: string;
+    apiPath?: string;
+    urlField?: string;
     heading: string;
     placeholder: string;
     groups: FormatGroup[];
+    submitLabel?: string;
     noticeDate?: string;
     showBrand?: boolean;
 }
@@ -25,9 +28,12 @@ const {
     description,
     canonicalPath,
     platform,
+    apiPath = "ytdlp",
+    urlField = "videoUrl",
     heading,
     placeholder,
     groups,
+    submitLabel,
     noticeDate,
     showBrand = true,
 } = Astro.props;
@@ -50,10 +56,15 @@ const hasNotice = false;
         )}
         {showBrand && <p style="text-align:center;">yt-dlp on Motchiy</p>}
         <h1 style="text-align:center;">{heading}</h1>
-        <form class="download-form" data-platform={platform}>
+        <form
+            class="download-form"
+            data-platform={platform}
+            data-api-path={apiPath}
+            data-url-field={urlField}
+        >
             <input
                 type="text"
-                name="videoUrl"
+                name={urlField}
                 placeholder={placeholder}
                 size="50"
                 required
@@ -93,6 +104,11 @@ const hasNotice = false;
                         )}
                     </div>
                 ))}
+                {submitLabel && (
+                    <button type="submit">
+                        {submitLabel}
+                    </button>
+                )}
             </div>
         </form>
         <p class="request-status" role="status" aria-live="polite"></p>

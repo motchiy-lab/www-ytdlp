@@ -1,0 +1,19 @@
+---
+import Downloader from "../components/Downloader.astro";
+
+const description =
+    "Gallery-dlを使って、対応する画像ギャラリーをダウンロードできます。URLを入力して元のファイル形式で保存します。";
+---
+
+<Downloader
+    pageTitle="Gallery-dl on Motchiy - 画像ギャラリーをダウンロード"
+    description={description}
+    canonicalPath="/dl_gallery-dl/"
+    apiPath="gallery-dl"
+    urlField="url"
+    heading="Gallery-dl"
+    placeholder="画像ギャラリーのURLを入力"
+    groups={[]}
+    submitLabel="元の形式でダウンロード"
+    showBrand={false}
+/>
