@@ -29,7 +29,6 @@ const {
     canonicalPath,
     platform,
     apiPath = "ytdlp",
-    urlField = "videoUrl",
     heading,
     placeholder,
     groups,
@@ -60,11 +59,11 @@ const hasNotice = false;
             class="download-form"
             data-platform={platform}
             data-api-path={apiPath}
-            data-url-field={urlField}
+            data-url-field="url"
         >
             <input
                 type="text"
-                name={urlField}
+                name="url"
                 placeholder={placeholder}
                 size="50"
                 required
@@ -104,11 +103,7 @@ const hasNotice = false;
                         )}
                     </div>
                 ))}
-                {submitLabel && (
-                    <button type="submit">
-                        {submitLabel}
-                    </button>
-                )}
+                {submitLabel && <button type="submit">{submitLabel}</button>}
             </div>
         </form>
         <p class="request-status" role="status" aria-live="polite"></p>
